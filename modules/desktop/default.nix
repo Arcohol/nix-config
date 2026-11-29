@@ -98,7 +98,6 @@
         home.packages = with pkgs; [
           qbittorrent
           spotify
-          unrar
           unzip
           p7zip
           ffmpeg
@@ -107,7 +106,6 @@
           gh
           jq
           ripgrep
-          google-chrome
         ];
 
         home.persist.directories = [
@@ -131,10 +129,7 @@
 
       # Linux-specific settings
       (lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
-        home.packages = with pkgs; [
-          discord
-          telegram-desktop
-        ];
+        home.packages = [ pkgs.telegram-desktop ];
 
         programs.firefox.enable = true;
 
