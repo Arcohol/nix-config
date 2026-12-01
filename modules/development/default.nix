@@ -6,7 +6,12 @@
   flake.modules.darwin.development = { };
 
   flake.modules.homeManager.development = { pkgs, ... }: {
-    home.packages = with pkgs; [ codex ];
+    home.packages = with pkgs; [
+      codex
+      nh
+      nixd
+      nixfmt
+    ];
     home.persist.directories = [
       ".cmake"
       ".codex"
