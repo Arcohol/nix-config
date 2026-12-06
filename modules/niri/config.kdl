@@ -60,7 +60,10 @@ prefer-no-csd
 
 screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
-window-rule { clip-to-geometry true; }
+window-rule {
+    geometry-corner-radius 12
+    clip-to-geometry true
+}
 
 window-rule {
     match app-id="^steam_app_2717220$"

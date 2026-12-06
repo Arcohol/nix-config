@@ -66,9 +66,9 @@
           "date"
         ];
         thickness = 28;
-        margin_ends = 0;
-        margin_edge = 0;
-        radius = 0;
+        margin_ends = 6; # Match the Niri gap plus border width in config.kdl.
+        margin_edge = 3;
+        radius = 12;
         background_opacity = 0.85;
       };
     };
