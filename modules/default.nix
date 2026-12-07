@@ -19,9 +19,7 @@ in
     "aarch64-darwin"
   ];
 
-  perSystem = { pkgs, ... }: {
-    devShells.default = pkgs.mkShell { packages = with pkgs; [ nixd ]; };
-
+  perSystem = {
     treefmt = {
       projectRootFile = "flake.nix";
       programs.nixfmt = {
