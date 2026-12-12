@@ -5,4 +5,8 @@
       tunMode.enable = true;
     };
   };
+
+  flake.modules.darwin.desktop = {
+    homebrew.casks = [ "throneproj/tap/throne" ];
+  };
 }
