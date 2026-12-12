@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.desktop = {
+  flake.modules.nixos.niri = {
     programs.foot = {
       enable = true;
       settings = {

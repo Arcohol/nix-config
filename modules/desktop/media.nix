@@ -1,5 +1,14 @@
 {
-  flake.modules.homeManager.desktop = {
+  flake.modules.homeManager.desktop = { pkgs, ... }: {
+    home.packages = with pkgs; [
+      qbittorrent
+      spotify
+    ];
+    home.persist.directories = [
+      ".local/state/mpv"
+      ".local/share/qBittorrent"
+    ];
+
     programs.mpv = {
       enable = true;
       config = {
@@ -13,6 +22,5 @@
         directory-filter-types = "video,audio";
       };
     };
-    home.persist.directories = [ ".local/state/mpv" ];
   };
 }
