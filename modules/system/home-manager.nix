@@ -16,6 +16,6 @@
   flake.modules.homeManager.system = {
     programs.home-manager.enable = true;
     home.username = "arcohol";
-    home.stateVersion = "26.05";
+    home.stateVersion = "27.05";
   };
 }
