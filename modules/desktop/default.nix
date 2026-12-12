@@ -13,13 +13,15 @@
       };
       NSGlobalDomain = {
         AppleICUForce24HourTime = true;
+        AppleInterfaceStyle = "Dark";
         AppleTemperatureUnit = "Celsius";
+        "com.apple.keyboard.fnState" = true;
       };
-      CustomUserPreferences = {
-        "com.apple.dock" = {
-          "no-bouncing" = true;
-        };
+      finder = {
+        NewWindowTarget = "Home";
+        FXPreferredViewStyle = "Nlsv"; # List view
       };
+      CustomUserPreferences."com.apple.dock".no-bouncing = true;
     };
   };
 
