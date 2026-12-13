@@ -37,7 +37,6 @@
           };
           hide_when_no_media = true;
         };
-        tray.enabled = false;
         wallpaper.enabled = false;
         control-center.enabled = false;
         network.show_label = false;
@@ -58,6 +57,7 @@
         center = [ "clock" ];
         end = [
           "media"
+          "tray"
           "network"
           "bluetooth"
           "volume"
