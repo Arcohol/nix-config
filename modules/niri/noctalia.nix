@@ -17,6 +17,7 @@
         };
       };
       settings.osd.kinds.keyboard_layout = false;
+      settings.osd.kinds.media = false;
       settings.shell.mpris.blacklist = [
         "firefox"
         "mpv"
