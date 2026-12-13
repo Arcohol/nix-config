@@ -51,7 +51,6 @@
           "session"
           "notifications"
           "clipboard"
-          "keyboard_layout"
           "workspaces"
         ];
         center = [ "clock" ];
