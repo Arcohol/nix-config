@@ -2,6 +2,7 @@
   flake.modules.nixos.desktop = {
     services.pipewire.enable = true;
     services.playerctld.enable = true;
+    programs.yubikey-manager.enable = true;
   };
 
   flake.modules.darwin.desktop = {
