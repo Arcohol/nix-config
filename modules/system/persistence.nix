@@ -11,6 +11,7 @@
             directory = "/var/lib/nixos";
             inInitrd = true;
           }
+          "/var/cache"
           "/var/log"
           "/var/lib/systemd"
         ];
