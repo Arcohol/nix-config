@@ -22,6 +22,7 @@
         settings = [
           {
             position = "top";
+            height = 28;
             layer = "top";
             modules-left = [
               "network"
