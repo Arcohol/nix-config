@@ -11,7 +11,11 @@
         ];
         waylandFrontend = true;
         settings = {
-          globalOptions.Behavior.ActiveByDefault = true;
+          globalOptions = {
+            Behavior.ActiveByDefault = true;
+            # Let Rime handle left Shift to toggle Chinese and English.
+            Hotkey.AltTriggerKeys = "";
+          };
           addons = {
             classicui.globalSection = {
               Theme = "FluentDark-solid";
