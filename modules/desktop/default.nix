@@ -2,6 +2,7 @@
   flake.modules.nixos.desktop = {
     services.pipewire.enable = true;
     services.playerctld.enable = true;
+    programs.obs-studio.enable = true;
     programs.yubikey-manager.enable = true;
   };
 
