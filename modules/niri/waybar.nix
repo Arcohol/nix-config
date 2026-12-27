@@ -57,19 +57,19 @@
             };
             cpu = {
               format = "CPU {usage:>2}%";
-              interval = 10;
+              interval = 1;
             };
             memory = {
               format = "MEM {percentage:>2}%";
-              interval = 10;
+              interval = 1;
             };
             network = {
-              interval = 10;
-              format = "↓{bandwidthDownBytes:>} ↑{bandwidthUpBytes:>}";
+              interval = 1;
+              format = "⇓{bandwidthDownBytes:>} ⇑{bandwidthUpBytes:>}";
               tooltip = false;
             };
             clock = {
-              interval = 60;
+              interval = 10;
               align = 0;
               rotate = 0;
               format = "{:%H:%M %Z}";
@@ -77,7 +77,7 @@
               timezones = [ "Asia/Shanghai" ];
             };
             battery = {
-              interval = 60;
+              interval = 10;
               states = {
                 warning = 30;
                 critical = 15;
@@ -116,15 +116,19 @@
           @define-color crust #11111b;
 
           * {
-            font-family: "monospace";
-            font-size: 16px;
-            font-weight: bold;
+            font-family: "Sarasa Mono SC", monospace;
+            font-size: 18px;
+            font-weight: normal;
             border: none;
             border-radius: 0;
           }
 
           window#waybar {
             background-color: rgba(0, 0, 0, 0.75);
+          }
+
+          .modules-left {
+            padding-left: 10px;
           }
 
           #workspaces button {
