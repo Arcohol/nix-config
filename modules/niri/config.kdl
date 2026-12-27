@@ -24,6 +24,15 @@ output "HDMI-A-1" {
     transform "normal"
 }
 
+layer-rule {
+    match namespace="^launcher$"
+
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
 recent-windows {
     binds {
         Alt+Tab         { next-window scope="workspace"; }
