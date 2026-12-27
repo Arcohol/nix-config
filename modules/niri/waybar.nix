@@ -116,7 +116,7 @@
           @define-color crust #11111b;
 
           * {
-            font-family: "Sarasa Mono Slab SC", monospace;
+            font-family: monospace;
             font-size: 18px;
             font-weight: normal;
             border: none;
