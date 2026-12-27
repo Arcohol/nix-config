@@ -30,14 +30,9 @@
   flake.modules.homeManager.desktop = { lib, pkgs, ... }: {
     config = lib.mkMerge [
       {
-        home.packages = [ pkgs.telegram-desktop ];
-
         programs.firefox.enable = true;
 
-        home.persist.directories = [
-          ".local/share/TelegramDesktop"
-          ".local/state/wireplumber"
-        ];
+        home.persist.directories = [ ".local/state/wireplumber" ];
       }
 
       (lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
