@@ -12,9 +12,11 @@
         done
       '';
 
-      home-manager.users.arcohol.programs.noctalia.settings.hooks = {
-        session_locked = "${rgb} --mode Off";
-        session_unlocked = "${rgb} --mode Static --color FF5000";
-      };
+      home-manager.users.arcohol.xdg.configFile."niri/lock".text = ''
+        #!${pkgs.runtimeShell}
+        ${pkgs.swaylock}/bin/swaylock --ready-fd 3 -i ~/Pictures/wallpaper.jpg 3> >(
+          read -r && ${rgb} --mode Off
+        ) && ${rgb} --mode Static --color FF5000
+      '';
     };
 }

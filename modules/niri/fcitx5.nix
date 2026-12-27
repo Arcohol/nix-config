@@ -51,8 +51,11 @@
     };
   };
 
-  flake.modules.homeManager.niri = {
+  flake.modules.homeManager.niri = { pkgs, ... }: {
     xdg.dataFile = {
+      # Fuzzel skips the Devices category used by Fcitx5’s Keyboard Layout Viewer.
+      "icons/input-keyboard.svg".source =
+        "${pkgs.papirus-icon-theme}/share/icons/Papirus-Dark/32x32/devices/input-keyboard.svg";
       "fcitx5/rime/default.custom.yaml" = {
         text = ''
           patch:

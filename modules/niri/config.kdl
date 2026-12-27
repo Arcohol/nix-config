@@ -61,7 +61,6 @@ prefer-no-csd
 screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
 window-rule {
-    geometry-corner-radius 12
     clip-to-geometry true
 }
 
@@ -98,16 +97,18 @@ window-rule {
     open-floating true
 }
 
+spawn-sh-at-startup "swaybg --mode fill --image ~/Pictures/wallpaper.jpg"
+
 binds {
     Mod+A { set-column-width "33.333%"; }
     Mod+S { set-column-width "66.667%"; }
     Mod+Z { set-column-width "50%"; }
-    Super+Alt+L repeat=false hotkey-overlay-title="Lock the Screen: Noctalia" { spawn "noctalia" "msg" "session" "lock"; }
+    Super+Alt+L repeat=false hotkey-overlay-title="Lock the Screen: swaylock" { spawn-sh "~/.config/niri/lock"; }
     
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     Mod+T hotkey-overlay-title="Open a Terminal: foot" { spawn "foot"; }
-    Mod+D repeat=false hotkey-overlay-title="Run an Application: Noctalia" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+    Mod+D repeat=false hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
 
     XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0"; }
     XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"; }

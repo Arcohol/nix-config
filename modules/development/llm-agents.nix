@@ -15,11 +15,26 @@
     };
   };
 
-  flake.modules.homeManager.development = { inputs, pkgs, ... }: {
-    home.packages = with inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}; [
-      codex
-      chatgpt
-    ];
-    home.persist.directories = [ ".codex" ];
-  };
+  flake.modules.homeManager.development =
+    {
+      inputs,
+      lib,
+      pkgs,
+      ...
+    }:
+    let
+      agents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
+    in
+    {
+      home.packages = with agents; [
+        codex
+        chatgpt
+      ];
+      home.persist.directories = [ ".codex" ];
+
+      # Fuzzel skips pixmaps in Nix profiles.
+      xdg.dataFile."icons/chatgpt.png" = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+        source = "${agents.chatgpt}/share/pixmaps/chatgpt.png";
+      };
+    };
 }

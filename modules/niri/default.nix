@@ -5,6 +5,7 @@
     environment.systemPackages = with pkgs; [
       xwayland-satellite
       brightnessctl
+      swaybg
       nautilus
       pwvucontrol
     ];
@@ -27,7 +28,7 @@
     };
   };
 
-  flake.modules.homeManager.niri = {
+  flake.modules.homeManager.niri = { lib, pkgs, ... }: {
     dconf.settings = {
       "org/gnome/desktop/interface" = {
         color-scheme = "prefer-dark";
@@ -36,5 +37,32 @@
     };
 
     xdg.configFile."niri/config.kdl".source = ./config.kdl;
+    xdg.configFile."niri/lock" = {
+      executable = true;
+      text = lib.mkDefault ''
+        #!${pkgs.runtimeShell}
+        ${pkgs.swaylock}/bin/swaylock -f -i ~/Pictures/wallpaper.jpg
+      '';
+    };
+    home.file."Pictures/wallpaper.jpg".source = ./wallpaper.jpg;
+
+    programs.swaylock.enable = true;
+    services.swayidle = {
+      enable = true;
+      # Keep the screen-off timer running while the lock script waits for unlock.
+      extraArgs = [ ];
+      events.lock = "~/.config/niri/lock";
+      timeouts = [
+        {
+          timeout = 600;
+          command = "~/.config/niri/lock";
+        }
+        {
+          timeout = 660;
+          command = "${pkgs.niri}/bin/niri msg action power-off-monitors";
+          resumeCommand = "${pkgs.niri}/bin/niri msg action power-on-monitors";
+        }
+      ];
+    };
   };
 }
