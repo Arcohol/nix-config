@@ -11,6 +11,7 @@
         ];
         waylandFrontend = true;
         settings = {
+          globalOptions.Behavior.ActiveByDefault = true;
           addons = {
             classicui.globalSection = {
               Theme = "FluentDark-solid";
@@ -21,7 +22,7 @@
             "Groups/0" = {
               Name = "Default";
               "Default Layout" = "us";
-              DefaultIM = "keyboard-us";
+              DefaultIM = "rime";
             };
             "Groups/0/Items/0".Name = "keyboard-us";
             "Groups/0/Items/1".Name = "rime";
@@ -45,6 +46,7 @@
       "fcitx5/rime/rime_ice.custom.yaml" = {
         text = ''
           patch:
+            "switches/@0/reset": 1 # Start in ASCII mode.
             "switches/@3/reset": 0
         '';
       };
