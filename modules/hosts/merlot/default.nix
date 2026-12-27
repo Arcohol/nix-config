@@ -23,6 +23,16 @@ in
     networking.hostName = "merlot";
     boot.kernelModules = [ "nct6775" ];
 
+    # Keep HDMI awake so the monitor doesn't miss short notification sounds.
+    services.pipewire.wireplumber.extraConfig."51-hdmi-no-suspend" = {
+      "monitor.alsa.rules" = [
+        {
+          matches = [ { "node.name" = "alsa_output.pci-0000_0a_00.1.hdmi-stereo"; } ];
+          actions.update-props."session.suspend-timeout-seconds" = 0;
+        }
+      ];
+    };
+
     services.openssh = {
       enable = true;
       settings.PasswordAuthentication = false;
