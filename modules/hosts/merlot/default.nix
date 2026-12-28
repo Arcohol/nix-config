@@ -43,12 +43,12 @@ in
       mutableUsers = false;
       users = {
         root = {
-          hashedPassword = "$y$j9T$VaQvFqUam/c0UEzl0ngKl/$CyiFN/MyCaoBcEzT7MNrmSxJr.6/q08tPu7be4Sqx7.";
+          hashedPassword = "$y$j9T$vSvLFEcOBGecrJQlT4ode0$INddBaz2k6s5R85fiq3aoP1NruLEWtUhUo154xM/Q4/";
           shell = pkgs.fish;
         };
 
         arcohol = {
-          hashedPassword = "$y$j9T$XYq7YiTT1MU.RK.obCN/81$2EwL2m6ejAx7dP3yoLOEdBf6SzGIhCfitA/ZWx8U489";
+          hashedPassword = "$y$j9T$NixLAOqi3kfpJ0BL7UPas1$7Hd3OC9ycKWWuYeeapZPUgjUA7.hrU/nljQbMdmVVs8";
           isNormalUser = true;
           extraGroups = [
             "wheel"
