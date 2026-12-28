@@ -1,0 +1,19 @@
+https://github.com/desktop-app/lib_ui/pull/388
+
+--- a/Telegram/lib_ui/ui/widgets/tooltip.cpp
++++ b/Telegram/lib_ui/ui/widgets/tooltip.cpp
+@@ -124,8 +124,12 @@
+ 	create();
+ 	if (const auto native
+ 			= windowHandle()->nativeInterface<QWaylandWindow>()) {
+-		// Tooltip::performShow ensures our window is active
+-		const auto w = not_null(QApplication::activeWindow())->pos();
++		const auto activeWindow = QApplication::activeWindow();
++		if (!activeWindow) {
++			Hide();
++			return;
++		}
++		const auto w = activeWindow->pos();
+ 		native->setParentControlGeometry(
+ 			QRect(
+ 				QPoint(
