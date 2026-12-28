@@ -2,6 +2,15 @@
   flake.modules.homeManager.niri =
     { pkgs, ... }:
     let
+      spotify-volume = pkgs.writeShellScript "spotify-volume" ''
+        set -eu
+        playerctl -p spotify volume "0.05$1"
+        volume=$(playerctl -p spotify volume)
+        percent=$(awk -v v="$volume" 'BEGIN { printf "%.0f", v * 100 }')
+        ${pkgs.libnotify}/bin/notify-send -a spotify-volume -c toast \
+          -h string:x-canonical-private-synchronous:spotify-volume \
+          -h "int:value:$percent" "Spotify  $percent%"
+      '';
       switch-audio-sink = pkgs.writeShellScript "switch-audio-sink" ''
         CURRENT_SINK=$(pw-metadata -n default 0 default.audio.sink | awk -F'"' '/name/ {print $4}')
         NEXT_SINK_ID=$(pw-dump | ${pkgs.jq}/bin/jq --raw-output --arg default_sink_name "$CURRENT_SINK" '
@@ -48,6 +57,8 @@
               ];
               artist-len = 30;
               player = "spotify";
+              on-scroll-up = "${spotify-volume} +";
+              on-scroll-down = "${spotify-volume} -";
               tooltip = false;
             };
             wireplumber = {
