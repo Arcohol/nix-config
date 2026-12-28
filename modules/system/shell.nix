@@ -30,6 +30,7 @@
       gh
       jq
       ripgrep
+      openssh
     ];
     home.sessionVariables.EDITOR = "nvim";
     home.persist.directories = [
@@ -46,6 +47,7 @@
       presets = [ "plain-text-symbols" ];
     };
     programs.gpg.enable = true;
+    services.ssh-agent.enable = pkgs.stdenv.hostPlatform.isDarwin;
     programs.man.generateCaches = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin false;
   };
 }
