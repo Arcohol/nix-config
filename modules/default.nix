@@ -7,6 +7,10 @@
 let
   prefix = "hosts/";
   collectHostsModules = modules: lib.filterAttrs (name: _: lib.hasPrefix prefix name) modules;
+  patcherFor = platform: {
+    inherit inputs;
+    patchInputRegex = "^nixpkgs-(${platform}-)?patch-.*";
+  };
 in
 {
   imports = [
@@ -32,7 +36,8 @@ in
   flake.nixosConfigurations = lib.mapAttrs' (
     hostname: module:
     lib.nameValuePair (lib.removePrefix prefix hostname) (
-      inputs.nixpkgs.lib.nixosSystem {
+      inputs.nixpkgs-patcher.lib.nixosSystem {
+        nixpkgsPatcher = patcherFor "linux";
         specialArgs = { inherit inputs; };
         modules = [ module ];
       }
@@ -42,7 +47,8 @@ in
   flake.darwinConfigurations = lib.mapAttrs' (
     hostname: module:
     lib.nameValuePair (lib.removePrefix prefix hostname) (
-      inputs.nix-darwin.lib.darwinSystem {
+      inputs.nixpkgs-patcher.lib.darwinSystem {
+        nixpkgsPatcher = patcherFor "darwin";
         specialArgs = { inherit inputs; };
         modules = [ module ];
       }
