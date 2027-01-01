@@ -165,6 +165,18 @@
         "type": "github"
       }
     },
+    "nixpkgs-darwin-patch-microsoft-gsl": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-kYC9jqnX/6j1RC6bbiIr/lYI70iiFU61j944HZm2qwA=",
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/compare/274c7cf73c55fb4710e3e49d19d8b75cd2a936ee...0d33ca43f4e1d07a4f9d4988bffa8bbed54cee5a.diff"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/compare/274c7cf73c55fb4710e3e49d19d8b75cd2a936ee...0d33ca43f4e1d07a4f9d4988bffa8bbed54cee5a.diff"
+      }
+    },
     "nixpkgs-lib": {
       "locked": {
         "lastModified": 1795928076,
@@ -234,6 +246,7 @@
         "llm-agents": "llm-agents",
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs_2",
+        "nixpkgs-darwin-patch-microsoft-gsl": "nixpkgs-darwin-patch-microsoft-gsl",
         "nixpkgs-patcher": "nixpkgs-patcher",
         "preservation": "preservation",
         "treefmt-nix": "treefmt-nix"

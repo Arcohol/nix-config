@@ -4,6 +4,14 @@
 
     nixpkgs-patcher.url = "github:gepbird/nixpkgs-patcher";
 
+    # Use nixpkgs-patch-* for both platforms, or nixpkgs-{linux,darwin}-patch-* for one.
+    # Pin both commits so updates cannot follow new PR revisions.
+    # Remove when nixos-unstable includes https://github.com/NixOS/nixpkgs/pull/607742
+    nixpkgs-darwin-patch-microsoft-gsl = {
+      url = "https://github.com/NixOS/nixpkgs/compare/274c7cf73c55fb4710e3e49d19d8b75cd2a936ee...0d33ca43f4e1d07a4f9d4988bffa8bbed54cee5a.diff";
+      flake = false;
+    };
+
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
